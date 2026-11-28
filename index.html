@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Experiência interativa de Física desmistificando o mito de que não existe gravidade no espaço, com simuladores em tempo real de espaço-tempo, Canhão de Newton e Elevador Espacial.">
+  <meta name="theme-color" content="#03050C">
+  <title>Gravidade no Espaço — Desmistificando o Mito da Gravidade Zero</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2303050C'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' transform='rotate(-25 32 32)' fill='none' stroke='%2300E5FF' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%238B5CF6'/%3E%3Ccircle cx='50' cy='23' r='4' fill='%23F59E0B'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#hero">Pular para o conteúdo principal</a>
+
+  <!-- Fundo Cósmico Vivo: Campo Estelar Parallax + Nebulosas Ambientais -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-backdrop" aria-hidden="true">
+    <div class="nebula-orb nebula-orb--violet"></div>
+    <div class="nebula-orb nebula-orb--cyan"></div>
+    <div class="nebula-orb nebula-orb--amber"></div>
+  </div>
+
+  <!-- Navegação Fixa Minimalista -->
+  <header id="site-nav" class="site-nav">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="Voltar ao início">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(-24 16 16)" stroke="url(#brandCyan)" stroke-width="1.8"/>
+            <circle cx="16" cy="16" r="5.5" fill="url(#brandViolet)"/>
+            <circle cx="26.5" cy="11.2" r="2.2" fill="#F59E0B"/>
+            <defs>
+              <linearGradient id="brandCyan" x1="3" y1="16" x2="29" y2="16" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00E5FF"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+              <radialGradient id="brandViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14 14) rotate(45) scale(8)">
+                <stop stop-color="#00E5FF"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">GRAVIDADE</span>
+          <span class="brand-sub">Lab Interativo</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Abrir ou fechar menu" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="nav-menu" aria-label="Seções do site">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#hero" class="nav-link is-active">O Mito</a></li>
+          <li><a href="#ciencia" class="nav-link">A Ciência</a></li>
+          <li><a href="#lab-malha" class="nav-link">Espaço-Tempo</a></li>
+          <li><a href="#lab-canhao" class="nav-link">Canhão de Newton</a></li>
+          <li><a href="#lab-elevador" class="nav-link">Elevador Espacial</a></li>
+          <li><a href="#quiz" class="nav-link">Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 1: O GANCHO DO MITO (#hero)                                   -->
+    <!-- =================================================================== -->
+    <section id="hero" class="section hero-section">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="badge badge--amber">
+            <span class="badge-dot" aria-hidden="true"></span>
+            MITO DESMISTIFICADO
+          </div>
+
+          <h1 class="hero-title">
+            Não existe gravidade no espaço?
+          </h1>
+
+          <p class="hero-subtitle">
+            Ver astronautas flutuando na Estação Espacial Internacional cria uma das ilusões mais famosas da ciência.
+            Antes de mergulhar nos simuladores de Física, coloque sua intuição à prova.
+          </p>
+
+          <div class="hero-metrics" aria-label="Destaques científicos">
+            <div class="hero-metric-pill">
+              <span class="metric-value mono">400 km</span>
+              <span class="metric-label">Altitude da ISS</span>
+            </div>
+            <div class="hero-metric-pill">
+              <span class="metric-value mono">27.600 km/h</span>
+              <span class="metric-label">Velocidade orbital</span>
+            </div>
+            <div class="hero-metric-pill">
+              <span class="metric-value mono">3 Labs</span>
+              <span class="metric-label">Simulações em tempo real</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini-Desafio Interativo -->
+        <div id="hero-challenge" class="glass-card hero-challenge-card">
+          <div class="challenge-header">
+            <span class="eyebrow eyebrow--cyan">DESAFIO INICIAL · INTUIÇÃO CIENTÍFICA</span>
+            <h2 class="challenge-question">
+              Na Estação Espacial Internacional (ISS), a 400 km de altura, quanto da gravidade da Terra ainda atua sobre os astronautas?
+            </h2>
+          </div>
+
+          <div class="hero-quiz-options" role="group" aria-label="Opções de resposta do desafio inicial">
+            <button type="button" class="hero-quiz-btn" data-answer="0">
+              <span class="hero-quiz-value mono">0%</span>
+              <span class="hero-quiz-caption">Gravidade zero total</span>
+            </button>
+            <button type="button" class="hero-quiz-btn" data-answer="15">
+              <span class="hero-quiz-value mono">15%</span>
+              <span class="hero-quiz-caption">Quase inexistente</span>
+            </button>
+            <button type="button" class="hero-quiz-btn" data-answer="89">
+              <span class="hero-quiz-value mono">89%</span>
+              <span class="hero-quiz-caption">Quase igual à da Terra</span>
+            </button>
+          </div>
+
+          <div id="hero-challenge-feedback" class="hero-feedback is-hidden" aria-live="polite">
+            <div class="hero-feedback-content">
+              <p class="hero-feedback-title"></p>
+              <p class="hero-feedback-text">
+                A 400 km de altitude, a gravidade terrestre ainda vale cerca de <strong>89% (8,69 m/s²)</strong> do valor na superfície. Astronautas flutuam porque estão em queda livre contínua ao redor da Terra!
+              </p>
+            </div>
+            <a id="hero-start-btn" href="#ciencia" class="btn btn--primary hero-start-btn">
+              <span>Iniciar Exploração</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#ciencia" class="scroll-cue" aria-label="Rolar para a explicação científica">
+        <span>Explorar a Física</span>
+        <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 2: A EXPLICAÇÃO CIENTÍFICA (#ciencia)                         -->
+    <!-- =================================================================== -->
+    <section id="ciencia" class="section science-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="badge badge--cyan">01 · A EXPLICAÇÃO CIENTÍFICA</span>
+          <h2 class="section-title">Se há 89% de gravidade, por que eles flutuam?</h2>
+          <p class="section-lead">
+            A resposta está em um conceito elegante chamado <strong>imponderabilidade</strong>: os astronautas e a estação espacial estão caindo continuamente em direção à Terra, mas se movem tão rápido na horizontal que nunca atingem o solo.
+          </p>
+        </header>
+
+        <!-- Comparação Direta: Mito vs. Imponderabilidade -->
+        <div class="contrast-grid reveal">
+          <article class="glass-card contrast-card contrast-card--myth">
+            <div class="contrast-tag contrast-tag--myth">O MITO COMUM</div>
+            <h3>"Ausência de Gravidade"</h3>
+            <p>
+              Acreditar que a gravidade simplesmente desliga ao sair da atmosfera terrestre. Se isso fosse verdade, a própria ISS, os satélites de GPS e a Lua sairiam voando em linha reta pelo espaço!
+            </p>
+          </article>
+
+          <article class="glass-card contrast-card contrast-card--truth">
+            <div class="contrast-tag contrast-tag--truth">A REALIDADE FÍSICA</div>
+            <h3>Imponderabilidade (Queda Livre Contínua)</h3>
+            <p>
+              Em órbita, a gravidade atua o tempo todo curvando a trajetória da nave. Como o astronauta e a cabine aceleram juntos a <strong>8,69 m/s²</strong> rumo ao centro da Terra, o chão não empurra seus pés — anulando o <em>peso aparente</em> (microgravidade).
+            </p>
+          </article>
+        </div>
+
+        <!-- Fórmula Interativa: g = (G · M) / (R + h)² -->
+        <div class="glass-card formula-panel reveal">
+          <div class="formula-header">
+            <div>
+              <span class="eyebrow eyebrow--violet">FÓRMULA INTERATIVA · GRAVITAÇÃO UNIVERSAL</span>
+              <h3>Como a gravidade muda com a altitude?</h3>
+            </div>
+            <p class="formula-hint">Passe o mouse ou clique em cada símbolo para inspecionar seu papel físico.</p>
+          </div>
+
+          <div class="formula-workspace">
+            <div class="formula-stage" role="group" aria-label="Fórmula interativa da aceleração da gravidade">
+              <button type="button" class="formula-term is-active" data-term="g" aria-pressed="true">g</button>
+              <span class="formula-operator" aria-hidden="true">=</span>
+              <div class="formula-fraction">
+                <div class="formula-numerator">
+                  <button type="button" class="formula-term" data-term="G" aria-pressed="false">G</button>
+                  <span class="formula-operator" aria-hidden="true">·</span>
+                  <button type="button" class="formula-term" data-term="M" aria-pressed="false">M</button>
+                </div>
+                <div class="formula-bar" aria-hidden="true"></div>
+                <div class="formula-denominator">
+                  <span class="formula-paren" aria-hidden="true">(</span>
+                  <button type="button" class="formula-term" data-term="R" aria-pressed="false">R</button>
+                  <span class="formula-operator" aria-hidden="true">+</span>
+                  <button type="button" class="formula-term" data-term="h" aria-pressed="false">h</button>
+                  <span class="formula-paren" aria-hidden="true">)<sup>2</sup></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="formula-inspector" class="formula-inspector" aria-live="polite">
+              <div class="inspector-top">
+                <span id="formula-term-symbol" class="inspector-symbol mono">g</span>
+                <div>
+                  <h4 id="formula-term-name" class="inspector-name">Aceleração da Gravidade</h4>
+                  <p id="formula-term-value" class="inspector-value mono">9,81 m/s² no solo · 8,69 m/s² (~89%) na ISS</p>
+                </div>
+              </div>
+              <p id="formula-term-desc" class="inspector-desc">
+                Mede a intensidade do campo gravitacional em determinada distância do centro do planeta. Mesmo a 400 km de altura, ela continua quase intacta.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ponte Conceitual: Newton vs. Einstein -->
+        <div class="paradigm-block reveal">
+          <div class="paradigm-intro">
+            <span class="eyebrow eyebrow--amber">DUAS FORMAS DE ENXERGAR O COSMOS</span>
+            <h3>Newton e Einstein: Força ou Geometria?</h3>
+          </div>
+
+          <div class="paradigm-grid">
+            <article class="glass-card paradigm-card is-active" data-paradigm="newton">
+              <div class="paradigm-meta">
+                <span class="paradigm-year mono">1687</span>
+                <span class="paradigm-label">Mecânica Clássica</span>
+              </div>
+              <h4>Isaac Newton · Força à Distância</h4>
+              <p>
+                Toda massa atrai toda outra massa com uma força proporcional ao produto de suas massas e inversamente proporcional ao quadrado da distância. Essa visão explica com precisão extraordinária foguetes, satélites e o famoso experimento do Canhão de Newton.
+              </p>
+              <button type="button" class="btn btn--outline paradigm-btn is-active" data-paradigm="newton">
+                Ativar lente de Newton
+              </button>
+            </article>
+
+            <article class="glass-card paradigm-card" data-paradigm="einstein">
+              <div class="paradigm-meta">
+                <span class="paradigm-year mono">1915</span>
+                <span class="paradigm-label">Relatividade Geral</span>
+              </div>
+              <h4>Albert Einstein · Curvatura do Espaço-Tempo</h4>
+              <p>
+                A gravidade não é apenas uma "corda invisível": massa e energia deformam o próprio tecido quadridimensional do espaço-tempo. Planetas, sondas e até raios de luz apenas seguem os caminhos mais retos possíveis (geodésicas) dentro dessa malha curva.
+              </p>
+              <button type="button" class="btn btn--outline paradigm-btn" data-paradigm="einstein">
+                Ativar lente de Einstein
+              </button>
+            </article>
+          </div>
+
+          <div id="paradigm-detail" class="glass-card paradigm-detail" aria-live="polite">
+            <p>
+              <strong>Ponte para os Laboratórios:</strong> Ambas as teorias provam que o espaço é repleto de gravidade. Experimente a geometria de Einstein no <a href="#lab-malha">Laboratório 1 (Malha do Espaço-Tempo)</a> e a mecânica orbital de Newton no <a href="#lab-canhao">Laboratório 2 (Canhão de Newton)</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 3: LABORATÓRIO 1 — MALHA DO ESPAÇO-TEMPO (#lab-malha)         -->
+    <!-- =================================================================== -->
+    <section id="lab-malha" class="section lab-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="badge badge--violet">LABORATÓRIO 01 · RELATIVIDADE GERAL</span>
+          <h2 class="section-title">Malha do Espaço-Tempo Interativa</h2>
+          <p class="section-lead">
+            Observe como diferentes astros deformam o tecido cósmico. Escolha um corpo celeste, ajuste sua massa em tempo real e lance sondas para vê-las deslizar pelas curvas da gravidade.
+          </p>
+        </header>
+
+        <!-- Seletor de Corpos Celestes -->
+        <div class="body-selector-bar glass-card reveal" role="group" aria-label="Selecionar corpo celeste">
+          <button type="button" class="body-selector-btn" data-body="lua">
+            <span class="body-swatch body-swatch--lua" aria-hidden="true"></span>
+            <span>Lua</span>
+          </button>
+          <button type="button" class="body-selector-btn is-active" data-body="terra">
+            <span class="body-swatch body-swatch--terra" aria-hidden="true"></span>
+            <span>Terra</span>
+          </button>
+          <button type="button" class="body-selector-btn" data-body="jupiter">
+            <span class="body-swatch body-swatch--jupiter" aria-hidden="true"></span>
+            <span>Júpiter</span>
+          </button>
+          <button type="button" class="body-selector-btn" data-body="sol">
+            <span class="body-swatch body-swatch--sol" aria-hidden="true"></span>
+            <span>Sol</span>
+          </button>
+          <button type="button" class="body-selector-btn" data-body="estrela-neutrons">
+            <span class="body-swatch body-swatch--neutron" aria-hidden="true"></span>
+            <span>Estrela de Nêutrons</span>
+          </button>
+          <button type="button" class="body-selector-btn" data-body="buraco-negro">
+            <span class="body-swatch body-swatch--blackhole" aria-hidden="true"></span>
+            <span>Buraco Negro</span>
+          </button>
+        </div>
+
+        <div class="lab-grid lab-grid--spacetime reveal">
+          <!-- Palco do Canvas 3D/Isométrico -->
+          <div class="canvas-stage canvas-stage--spacetime">
+            <canvas id="spacetime-canvas" aria-label="Simulação interativa da malha do espaço-tempo"></canvas>
+            <div class="canvas-hint-pill" aria-hidden="true">
+              <span class="hint-dot"></span>
+              Clique e arraste na malha para lançar sondas em órbita
+            </div>
+          </div>
+
+          <!-- Painel de Controles e Telemetria -->
+          <aside class="glass-card lab-sidebar" aria-label="Controles e telemetria do Laboratório 1">
+            <div class="panel-group">
+              <div class="slider-header">
+                <label for="spacetime-mass-slider" class="control-label">Multiplicador de Massa</label>
+                <output id="spacetime-mass-value" class="slider-readout mono" for="spacetime-mass-slider">1,0×</output>
+              </div>
+              <input id="spacetime-mass-slider" class="cosmic-slider" type="range" min="0.2" max="10" step="0.1" value="1.0">
+            </div>
+
+            <div class="panel-group">
+              <span class="control-label">Modo de Interação</span>
+              <div class="btn-grid btn-grid--2">
+                <button type="button" id="spacetime-mode-probe" class="btn btn--toggle is-active">Lançar Sondas</button>
+                <button type="button" id="spacetime-mode-body" class="btn btn--toggle">Adicionar Astro</button>
+              </div>
+            </div>
+
+            <div class="panel-group">
+              <span class="control-label">Cenários & Ações</span>
+              <div class="btn-grid btn-grid--2">
+                <button type="button" id="spacetime-demo-orbit-btn" class="btn btn--secondary">Órbita Estável</button>
+                <button type="button" id="spacetime-binary-btn" class="btn btn--secondary">Sistema Binário</button>
+                <button type="button" id="spacetime-pause-btn" class="btn btn--ghost">Pausar</button>
+                <button type="button" id="spacetime-reset-btn" class="btn btn--ghost">Resetar</button>
+              </div>
+            </div>
+
+            <div class="panel-group">
+              <label class="switch-control" for="spacetime-heatmap-toggle">
+                <input type="checkbox" id="spacetime-heatmap-toggle" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-text">Cor por Intensidade</span>
+              </label>
+            </div>
+
+            <div class="telemetry-panel">
+              <div class="telemetry-header">
+                <span class="eyebrow eyebrow--cyan">TELEMETRIA ASTROFÍSICA</span>
+                <strong id="tel-body-name" class="telemetry-title">Terra</strong>
+              </div>
+
+              <dl class="telemetry-list">
+                <div class="telemetry-row">
+                  <dt>Massa</dt>
+                  <dd id="tel-mass" class="mono">1,00 M⊕ (5,97 × 10²⁴ kg)</dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt>Gravidade superficial</dt>
+                  <dd id="tel-gravity" class="mono">9,81 m/s² (1,00 g)</dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt>Vel. de escape</dt>
+                  <dd id="tel-escape" class="mono">11,19 km/s</dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt>Curvatura</dt>
+                  <dd id="tel-curvature" class="mono accent-violet">Moderada</dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt>Sondas ativas</dt>
+                  <dd id="tel-probes-count" class="mono accent-cyan">2</dd>
+                </div>
+              </dl>
+
+              <p id="tel-body-desc" class="telemetry-desc">
+                O poço gravitacional da Terra mantém a ISS, satélites GPS e até a Lua presos em órbita — provando que a gravidade vai muito além da atmosfera.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 4: LABORATÓRIO 2 — CANHÃO DE NEWTON (#lab-canhao)             -->
+    <!-- =================================================================== -->
+    <section id="lab-canhao" class="section lab-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="badge badge--cyan">LABORATÓRIO 02 · MECÂNICA ORBITAL</span>
+          <h2 class="section-title">Simulador do Canhão de Newton</h2>
+          <p class="section-lead">
+            Em 1687, Isaac Newton imaginou disparar uma bala de canhão do topo de uma montanha altíssima. Teste diferentes velocidades horizontais e descubra como uma queda se transforma em órbita!
+          </p>
+        </header>
+
+        <div class="lab-grid lab-grid--newton reveal">
+          <!-- Palco do Canvas Orbital -->
+          <div class="canvas-stage canvas-stage--newton">
+            <canvas id="newton-canvas" aria-label="Simulador orbital do Canhão de Newton"></canvas>
+            <div class="vector-legend" aria-label="Legenda dos vetores físicos">
+              <span class="legend-item">
+                <span class="legend-swatch legend-swatch--fg" aria-hidden="true"></span>
+                <span>Força Gravitacional (F<sub>g</sub>)</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch legend-swatch--vel" aria-hidden="true"></span>
+                <span>Velocidade Tangencial (v)</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Painel de Controles e Feedback -->
+          <aside class="glass-card lab-sidebar" aria-label="Controles e telemetria do Canhão de Newton">
+            <div class="panel-group">
+              <div class="slider-header">
+                <label for="newton-velocity-slider" class="control-label">Velocidade Horizontal de Disparo</label>
+                <output id="newton-velocity-value" class="slider-readout mono" for="newton-velocity-slider">7,9 km/s</output>
+              </div>
+              <input id="newton-velocity-slider" class="cosmic-slider" type="range" min="0" max="12" step="0.1" value="7.9">
+            </div>
+
+            <div class="panel-group">
+              <span class="control-label">Regimes Orbitais (Presets)</span>
+              <div class="preset-stack">
+                <button type="button" class="newton-preset-btn" data-velocity="4.0">
+                  <span>Queda suborbital</span>
+                  <span class="mono preset-speed">4,0 km/s</span>
+                </button>
+                <button type="button" class="newton-preset-btn is-active" data-velocity="7.9">
+                  <span>Órbita Circular / ISS</span>
+                  <span class="mono preset-speed">7,9 km/s</span>
+                </button>
+                <button type="button" class="newton-preset-btn" data-velocity="9.5">
+                  <span>Órbita Elíptica</span>
+                  <span class="mono preset-speed">9,5 km/s</span>
+                </button>
+                <button type="button" class="newton-preset-btn" data-velocity="11.2">
+                  <span>Velocidade de Escape</span>
+                  <span class="mono preset-speed">11,2 km/s</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-group">
+              <div class="btn-grid btn-grid--3">
+                <button type="button" id="newton-fire-btn" class="btn btn--primary">Disparar</button>
+                <button type="button" id="newton-pause-btn" class="btn btn--ghost">Pausar</button>
+                <button type="button" id="newton-clear-btn" class="btn btn--ghost">Limpar</button>
+              </div>
+            </div>
+
+            <div class="panel-group">
+              <label class="switch-control" for="newton-vectors-toggle">
+                <input type="checkbox" id="newton-vectors-toggle" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-text">Vetores F<sub>g</sub> e v</span>
+              </label>
+            </div>
+
+            <!-- Feedback Educacional e Telemetria ao Vivo -->
+            <div class="telemetry-panel">
+              <div class="status-row">
+                <span class="eyebrow eyebrow--cyan">REGIME DETECTADO</span>
+                <span id="newton-status-badge" class="status-pill">Órbita Circular (ISS)</span>
+              </div>
+
+              <p id="newton-feedback-text" class="telemetry-desc">
+                A cerca de 7,9 km/s, o projétil cai continuamente em direção à Terra no mesmo ritmo em que a superfície curva abaixo dele — mantendo uma órbita circular estável.
+              </p>
+
+              <div class="mini-stats-grid">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Velocidade</span>
+                  <strong id="newton-speed-live" class="mini-stat-value mono">7,90 km/s</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Altitude</span>
+                  <strong id="newton-altitude-live" class="mini-stat-value mono">0 km</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Órbitas</span>
+                  <strong id="newton-orbit-count" class="mini-stat-value mono accent-amber">0</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 5: LABORATÓRIO 3 — ELEVADOR ESPACIAL (#lab-elevador)          -->
+    <!-- =================================================================== -->
+    <section id="lab-elevador" class="section lab-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="badge badge--amber">LABORATÓRIO 03 · INVERSO DO QUADRADO</span>
+          <h2 class="section-title">Elevador Espacial: Gravidade vs. Altitude</h2>
+          <p class="section-lead">
+            Viaje da superfície terrestre até a órbita da Lua. Compare o peso de um astronauta de <strong>70 kg</strong> parado no topo de uma torre estática versus flutuando em queda livre orbital!
+          </p>
+        </header>
+
+        <!-- Barra de Paradas Rápidas -->
+        <div class="elevator-stops-bar glass-card reveal" role="group" aria-label="Paradas de altitude do elevador espacial">
+          <button type="button" class="elevator-stop-btn is-active" data-altitude="0">
+            <span class="stop-name">Superfície da Terra</span>
+            <span class="stop-alt mono">0 km</span>
+          </button>
+          <button type="button" class="elevator-stop-btn" data-altitude="10">
+            <span class="stop-name">Avião comercial</span>
+            <span class="stop-alt mono">10 km</span>
+          </button>
+          <button type="button" class="elevator-stop-btn" data-altitude="400">
+            <span class="stop-name">ISS</span>
+            <span class="stop-alt mono">400 km</span>
+          </button>
+          <button type="button" class="elevator-stop-btn" data-altitude="20200">
+            <span class="stop-name">Satélites GPS</span>
+            <span class="stop-alt mono">20.200 km</span>
+          </button>
+          <button type="button" class="elevator-stop-btn" data-altitude="384400">
+            <span class="stop-name">Lua</span>
+            <span class="stop-alt mono">384.400 km</span>
+          </button>
+        </div>
+
+        <div class="lab-grid lab-grid--elevator reveal">
+          <!-- Palco do Canvas: Cabo do Elevador + Curva g(h) -->
+          <div class="canvas-stage canvas-stage--elevator">
+            <canvas id="elevator-canvas" aria-label="Visualização do Elevador Espacial e gráfico da gravidade por altitude"></canvas>
+          </div>
+
+          <!-- Painel de Altitude e Comparação de Peso -->
+          <aside class="glass-card lab-sidebar" aria-label="Controles e telemetria do Elevador Espacial">
+            <div class="panel-group">
+              <div class="slider-header">
+                <label for="elevator-slider" class="control-label">Altitude do Elevador</label>
+                <output id="elevator-altitude-value" class="slider-readout mono" for="elevator-slider">0 km</output>
+              </div>
+              <input id="elevator-slider" class="cosmic-slider" type="range" min="0" max="1000" step="1" value="0">
+            </div>
+
+            <!-- Cartão de Gravidade Local -->
+            <div class="elev-card elev-card--gravity">
+              <div class="elev-card-top">
+                <span class="eyebrow eyebrow--cyan">MARCO ATUAL</span>
+                <strong id="elev-landmark-name" class="elev-landmark">Superfície da Terra</strong>
+              </div>
+
+              <div class="elev-gravity-numbers">
+                <span id="elev-gravity-val" class="elev-big-num mono">9,81 m/s²</span>
+                <span id="elev-gravity-pct" class="elev-pct-pill mono">100,0%</span>
+              </div>
+
+              <div class="gravity-meter-track" aria-hidden="true">
+                <div id="elev-gravity-bar" class="gravity-meter-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- Comparação Peso Estático vs Peso Aparente em Órbita -->
+            <div class="weight-compare-grid">
+              <div class="elev-card elev-card--static">
+                <span class="weight-tag weight-tag--amber">Torre Estática (70 kg)</span>
+                <strong id="elev-static-weight-n" class="weight-primary mono">686,7 N</strong>
+                <span id="elev-static-weight-kgf" class="weight-secondary mono">70,0 kgf</span>
+              </div>
+
+              <div class="elev-card elev-card--orbit">
+                <span class="weight-tag weight-tag--cyan">Em Órbita (Queda Livre)</span>
+                <strong id="elev-orbit-weight-n" class="weight-primary mono">0,0 N</strong>
+                <span id="elev-orbit-weight-kgf" class="weight-secondary mono">0,0 kgf</span>
+              </div>
+            </div>
+
+            <!-- Nota Contextual Dinâmica -->
+            <div class="elev-context-box">
+              <span class="eyebrow eyebrow--violet">INSIGHT FÍSICO</span>
+              <p id="elev-context-note" class="telemetry-desc">
+                Na superfície da Terra (0 km), você está a 6.371 km do centro de massa do planeta e sente 100% da gravidade terrestre (9,81 m/s²).
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 6: QUIZ FINAL "MITO OU VERDADE?" (#quiz)                      -->
+    <!-- =================================================================== -->
+    <section id="quiz" class="section quiz-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="badge badge--violet">DESAFIO FINAL · VERIFICAÇÃO</span>
+          <h2 class="section-title">Quiz: Mito ou Verdade?</h2>
+          <p class="section-lead">
+            Teste tudo o que você descobriu nos três laboratórios e consolide sua visão científica sobre a gravidade no cosmos.
+          </p>
+        </header>
+
+        <div id="quiz-container" class="glass-card quiz-container reveal">
+          <!-- Barra de Progresso -->
+          <div class="quiz-progress-header">
+            <span id="quiz-progress-text" class="quiz-progress-text mono">Pergunta 1 de 4</span>
+            <div class="quiz-progress-track" aria-hidden="true">
+              <div id="quiz-progress-bar" class="quiz-progress-fill" style="width: 25%;"></div>
+            </div>
+          </div>
+
+          <!-- Cartão de Pergunta -->
+          <div id="quiz-card" class="quiz-card">
+            <span id="quiz-question-number" class="quiz-question-number mono">01 / 04</span>
+            <h3 id="quiz-question-text" class="quiz-question-text">
+              Carregando pergunta...
+            </h3>
+            <div id="quiz-options" class="quiz-options" role="group" aria-label="Opções de resposta do quiz"></div>
+          </div>
+
+          <!-- Explicação após responder -->
+          <div id="quiz-explanation" class="quiz-explanation is-hidden" aria-live="polite">
+            <div class="quiz-explanation-header">
+              <span id="quiz-explanation-badge" class="status-pill">Correto!</span>
+            </div>
+            <p id="quiz-explanation-text" class="quiz-explanation-text"></p>
+            <button type="button" id="quiz-next-btn" class="btn btn--primary">Próxima Pergunta</button>
+          </div>
+
+          <!-- Resultado Final -->
+          <div id="quiz-result" class="quiz-result is-hidden" aria-live="polite">
+            <span class="eyebrow eyebrow--cyan">RESULTADO DA MISSÃO</span>
+            <div id="quiz-score-value" class="quiz-score-value mono">4 / 4</div>
+            <h3 id="quiz-score-title" class="quiz-score-title">Astrofísico(a) em Órbita!</h3>
+            <p id="quiz-score-message" class="quiz-score-message"></p>
+            <button type="button" id="quiz-restart-btn" class="btn btn--primary">Refazer Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ: RESUMO DE CONCEITOS + IDENTIFICAÇÃO DO TRABALHO               -->
+  <!-- ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-concepts">
+        <div class="concept-card glass-card">
+          <span class="concept-formula mono">g = G·M / (R+h)²</span>
+          <h4>Gravitação Universal</h4>
+          <p>A gravidade diminui com o inverso do quadrado da distância, mas nunca chega a zero absoluto.</p>
+        </div>
+        <div class="concept-card glass-card">
+          <span class="concept-formula mono">P<sub>aparente</sub> = 0 N</span>
+          <h4>Imponderabilidade</h4>
+          <p>Flutuar em órbita é estar em queda livre contínua junto com a nave, e não ausência de gravidade.</p>
+        </div>
+        <div class="concept-card glass-card">
+          <span class="concept-formula mono">v<sub>orb</sub> ≈ 7,9 km/s</span>
+          <h4>Canhão de Newton</h4>
+          <p>Velocidade horizontal suficiente faz a trajetória cair no mesmo ritmo da curvatura da Terra.</p>
+        </div>
+        <div class="concept-card glass-card">
+          <span class="concept-formula mono">G<sub>μν</sub> ∝ T<sub>μν</sub></span>
+          <h4>Relatividade Geral</h4>
+          <p>Massa e energia curvam o espaço-tempo, guiando planetas, sondas e a luz por geodésicas.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carregamento ordenado em modo clássico (funciona via file:// e HTTP) -->
+  <script defer src="js/physics.js"></script>
+  <script defer src="js/starfield.js"></script>
+  <script defer src="js/narrative.js"></script>
+  <script defer src="js/lab-spacetime.js"></script>
+  <script defer src="js/lab-newton.js"></script>
+  <script defer src="js/lab-elevator.js"></script>
+</body>
+</html>
